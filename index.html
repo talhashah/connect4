@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect 4</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="title-row">
+        <h1 class="app-title">Connect 4</h1>
+        <div class="mode-controls" role="group" aria-label="Game mode">
+          <label class="sr-only" for="mode-select">Mode</label>
+          <select id="mode-select" class="select-control" aria-label="Game mode">
+            <option value="local_2p">2 Players</option>
+            <option value="vs_ai">vs. Computer</option>
+          </select>
+          <label class="sr-only" for="difficulty-select">Difficulty</label>
+          <select id="difficulty-select" class="select-control" aria-label="Computer difficulty" hidden>
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="scoreboard" aria-label="Session scoreboard">
+        <div class="score-card score-p1">
+          <span class="score-dot disc-p1" aria-hidden="true"></span>
+          <span class="score-label" id="p1-label">Player 1</span>
+          <span class="score-value" id="score-p1">0</span>
+        </div>
+        <div class="score-card score-draws">
+          <span class="score-label">Draws</span>
+          <span class="score-value" id="score-draws">0</span>
+        </div>
+        <div class="score-card score-p2">
+          <span class="score-dot disc-p2" aria-hidden="true"></span>
+          <span class="score-label" id="p2-label">Player 2</span>
+          <span class="score-value" id="score-p2">0</span>
+        </div>
+      </section>
+    </header>
+
+    <section class="status-bar" aria-live="polite" aria-atomic="true">
+      <span class="status-disc" id="status-disc" aria-hidden="true"></span>
+      <p class="status-text" id="status-text">Player 1's Turn</p>
+    </section>
+
+    <section class="board-section" aria-label="Connect 4 board">
+      <div class="column-previews" id="column-previews" aria-hidden="true"></div>
+      <div
+        class="board"
+        id="board"
+        role="grid"
+        aria-label="Connect 4 7 by 6 grid"
+        tabindex="0"
+      ></div>
+      <p class="feedback-text" id="feedback-text" aria-live="assertive"></p>
+    </section>
+
+    <footer class="actions-bar">
+      <button type="button" class="btn btn-secondary" id="undo-btn" disabled>Undo</button>
+      <button type="button" class="btn btn-primary" id="new-round-btn">New Round</button>
+      <button type="button" class="btn btn-ghost" id="reset-scores-btn">Reset Scores</button>
+    </footer>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

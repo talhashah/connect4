@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect 4 — Unit Tests</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #e2e8f0; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .summary { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: 600; }
+    .summary.pass { background: #14532d; color: #bbf7d0; }
+    .summary.fail { background: #7f1d1d; color: #fecaca; }
+    .suite { margin-bottom: 1.25rem; }
+    .suite h2 { font-size: 1.1rem; color: #93c5fd; margin-bottom: 0.5rem; }
+    .case { padding: 0.35rem 0.5rem; border-left: 3px solid transparent; margin-bottom: 0.25rem; font-size: 0.95rem; }
+    .case.pass { border-color: #22c55e; color: #cbd5e1; }
+    .case.fail { border-color: #ef4444; background: rgba(239, 68, 68, 0.12); color: #fecaca; }
+    pre { margin: 0.25rem 0 0; font-size: 0.8rem; white-space: pre-wrap; color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <h1>Connect 4 Engine &amp; AI Unit Tests</h1>
+  <div id="summary" class="summary">Running tests...</div>
+  <div id="results"></div>
+
+  <script type="module">
+    const resultsEl = document.getElementById('results');
+    const summaryEl = document.getElementById('summary');
+
+    const suites = [];
+    let currentSuite = null;
+
+    export function describe(name, fn) {
+      currentSuite = { name, tests: [] };
+      suites.push(currentSuite);
+      fn();
+      currentSuite = null;
+    }
+
+    export function test(name, fn) {
+      if (!currentSuite) {
+        currentSuite = { name: 'Default', tests: [] };
+        suites.push(currentSuite);
+      }
+      currentSuite.tests.push({ name, fn });
+    }
+
+    export const assert = {
+      equal(actual, expected, msg = '') {
+        if (actual !== expected) {
+          throw new Error(`${msg ? msg + ': ' : ''}expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
+        }
+      },
+      notEqual(actual, expected, msg = '') {
+        if (actual === expected) {
+          throw new Error(`${msg ? msg + ': ' : ''}expected value not equal to ${JSON.stringify(expected)}`);
+        }
+      },
+      deepEqual(actual, expected, msg = '') {
+        const a = JSON.stringify(actual);
+        const e = JSON.stringify(expected);
+        if (a !== e) {
+          throw new Error(`${msg ? msg + ': ' : ''}expected ${e}, got ${a}`);
+        }
+      },
+      ok(value, msg = 'Expected truthy value') {
+        if (!value) {
+          throw new Error(msg);
+        }
+      }
+    };
+
+    window.__TEST_HARNESS__ = { describe, test, assert };
+
+    await import('./unit/game.test.mjs');
+    await import('./unit/ai.test.mjs');
+
+    let passed = 0;
+    let failed = 0;
+
+    for (const suite of suites) {
+      const suiteEl = document.createElement('section');
+      suiteEl.className = 'suite';
+      const h2 = document.createElement('h2');
+      h2.textContent = suite.name;
+      suiteEl.appendChild(h2);
+
+      for (const t of suite.tests) {
+        const row = document.createElement('div');
+        try {
+          await t.fn();
+          passed++;
+          row.className = 'case pass';
+          row.textContent = `✓ ${t.name}`;
+        } catch (err) {
+          failed++;
+          row.className = 'case fail';
+          row.textContent = `✗ ${t.name}`;
+          const pre = document.createElement('pre');
+          pre.textContent = err?.stack || String(err);
+          row.appendChild(pre);
+        }
+        suiteEl.appendChild(row);
+      }
+      resultsEl.appendChild(suiteEl);
+    }
+
+    summaryEl.textContent = `${passed} passed, ${failed} failed (${passed + failed} total)`;
+    summaryEl.className = `summary ${failed === 0 ? 'pass' : 'fail'}`;
+    window.__TEST_SUMMARY__ = { passed, failed, total: passed + failed };
+  </script>
+</body>
+</html>

@@ -19,9 +19,9 @@
 
 **Purpose**: Create repository directory structure, semantic HTML shell, and zero-dependency browser test runner.
 
-- [ ] T001 Create project directories (`styles/`, `src/engine/`, `src/ui/`, `tests/unit/`) at repository root per [plan.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/plan.md)
-- [ ] T002 [P] Create semantic HTML5 app shell with header, status/scoreboard placeholders, board container, controls bar, and ARIA live region in `index.html`
-- [ ] T003 [P] Create zero-dependency browser ES module test runner page and lightweight `assert` helper in `tests/index.html`
+- [X] T001 Create project directories (`styles/`, `src/engine/`, `src/ui/`, `tests/unit/`) at repository root per [plan.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/plan.md)
+- [X] T002 [P] Create semantic HTML5 app shell with header, status/scoreboard placeholders, board container, controls bar, and ARIA live region in `index.html`
+- [X] T003 [P] Create zero-dependency browser ES module test runner page and lightweight `assert` helper in `tests/index.html`
 
 ---
 
@@ -31,8 +31,8 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T004 [P] Define CSS custom properties (colors, disc themes, spacing, radii) and base reset/typography in `styles/main.css`
-- [ ] T005 [P] Define board constants (`ROWS = 6`, `COLS = 7`, `WIN_LENGTH = 4`, `PLAYER_1`, `PLAYER_2`, `EMPTY`) and `createGameState()` initializing `GameBoard.grid`, `GameBoard.currentPlayer`, `GameBoard.status`, `GameBoard.winner`, `GameBoard.winningCells`, and `GameBoard.moveHistory` per [data-model.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/data-model.md) in `src/engine/game.js`
+- [X] T004 [P] Define CSS custom properties (colors, disc themes, spacing, radii) and base reset/typography in `styles/main.css`
+- [X] T005 [P] Define board constants (`ROWS = 6`, `COLS = 7`, `WIN_LENGTH = 4`, `PLAYER_1`, `PLAYER_2`, `EMPTY`) and `createGameState()` initializing `GameBoard.grid`, `GameBoard.currentPlayer`, `GameBoard.status`, `GameBoard.winner`, `GameBoard.winningCells`, and `GameBoard.moveHistory` per [data-model.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/data-model.md) in `src/engine/game.js`
 
 **Checkpoint**: Foundation ready — user story implementation can now begin.
 
@@ -48,13 +48,13 @@
 
 > **NOTE: Write these tests FIRST and verify they FAIL before implementing `src/engine/game.js` transitions.**
 
-- [ ] T006 [US1] Write failing unit tests for `createGameState`, `getAvailableRow`, `getValidColumns`, and `dropDisc` (gravity, `Move.row`/`Move.col`/`Move.player`, full-column & out-of-bounds rejection, horizontal/vertical/diagonal/multi-line wins, `GameBoard.winningCells`, and 42-disc draw) in `tests/unit/game.test.mjs`
+- [X] T006 [US1] Write failing unit tests for `createGameState`, `getAvailableRow`, `getValidColumns`, and `dropDisc` (gravity, `Move.row`/`Move.col`/`Move.player`, full-column & out-of-bounds rejection, horizontal/vertical/diagonal/multi-line wins, `GameBoard.winningCells`, and 42-disc draw) in `tests/unit/game.test.mjs`
 
 ### Implementation for User Story 1
 
-- [ ] T007 [US1] Implement `getAvailableRow(grid, col)`, `getValidColumns(state)`, and pure `dropDisc(state, col)` (updating `GameBoard.grid`, `GameBoard.currentPlayer`, `GameBoard.status`, `GameBoard.winner`, `GameBoard.winningCells`, `GameBoard.moveHistory` per [data-model.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/data-model.md) and [engine-api.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/contracts/engine-api.md)) in `src/engine/game.js`
-- [ ] T008 [P] [US1] Implement `BoardView` rendering the 7×6 grid, disc colors, winning-cell highlights, and full-column rejection feedback in `src/ui/boardView.js`
-- [ ] T009 [US1] Implement Local 2-Player game loop, turn banner updates, and New Round button wiring in `src/main.js`
+- [X] T007 [US1] Implement `getAvailableRow(grid, col)`, `getValidColumns(state)`, and pure `dropDisc(state, col)` (updating `GameBoard.grid`, `GameBoard.currentPlayer`, `GameBoard.status`, `GameBoard.winner`, `GameBoard.winningCells`, `GameBoard.moveHistory` per [data-model.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/data-model.md) and [engine-api.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/contracts/engine-api.md)) in `src/engine/game.js`
+- [X] T008 [P] [US1] Implement `BoardView` rendering the 7×6 grid, disc colors, winning-cell highlights, and full-column rejection feedback in `src/ui/boardView.js`
+- [X] T009 [US1] Implement Local 2-Player game loop, turn banner updates, and New Round button wiring in `src/main.js`
 
 **Checkpoint**: User Story 1 (MVP) is fully playable and independently testable.
 
@@ -70,13 +70,13 @@
 
 > **NOTE: Write these tests FIRST and verify they FAIL before implementing `src/engine/ai.js`.**
 
-- [ ] T010 [US2] Write failing unit tests for `chooseAiMove(state, difficulty)` covering valid column output, immediate win detection, immediate threat blocking on `medium` and `hard`, state immutability, and `<100ms` Hard-mode execution in `tests/unit/ai.test.mjs`
+- [X] T010 [US2] Write failing unit tests for `chooseAiMove(state, difficulty)` covering valid column output, immediate win detection, immediate threat blocking on `medium` and `hard`, state immutability, and `<100ms` Hard-mode execution in `tests/unit/ai.test.mjs`
 
 ### Implementation for User Story 2
 
-- [ ] T011 [US2] Implement `chooseAiMove(state, difficulty)` supporting `GameModeConfig.difficulty` (`easy`, `medium`, `hard` with Minimax + Alpha-Beta pruning and center-first ordering) per [data-model.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/data-model.md) and [engine-api.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/contracts/engine-api.md) in `src/engine/ai.js`
-- [ ] T012 [P] [US2] Implement mode (`GameModeConfig.mode`: `local_2p` / `vs_ai`) and difficulty (`GameModeConfig.difficulty`) selector UI in `src/ui/controlsView.js`
-- [ ] T013 [US2] Integrate AI turn scheduling (~350ms thinking delay, input locking during AI turn, clean cancellation on New Round/mode switch) in `src/main.js`
+- [X] T011 [US2] Implement `chooseAiMove(state, difficulty)` supporting `GameModeConfig.difficulty` (`easy`, `medium`, `hard` with Minimax + Alpha-Beta pruning and center-first ordering) per [data-model.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/data-model.md) and [engine-api.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/contracts/engine-api.md) in `src/engine/ai.js`
+- [X] T012 [P] [US2] Implement mode (`GameModeConfig.mode`: `local_2p` / `vs_ai`) and difficulty (`GameModeConfig.difficulty`) selector UI in `src/ui/controlsView.js`
+- [X] T013 [US2] Integrate AI turn scheduling (~350ms thinking delay, input locking during AI turn, clean cancellation on New Round/mode switch) in `src/main.js`
 
 **Checkpoint**: User Stories 1 and 2 both work independently and pass all engine/AI unit tests.
 
@@ -90,8 +90,8 @@
 
 ### Implementation for User Story 3
 
-- [ ] T014 [P] [US3] Build mobile-first responsive CSS Grid layout (`100dvh` budget, `min(94vw, 460px)` board width, 44px+ touch targets, desktop media query scaling, focus-visible rings) in `styles/main.css`
-- [ ] T015 [US3] Add column hover/focus preview disc, keyboard controls (`ArrowLeft`, `ArrowRight`, `Enter`/`Space`, `1`–`7`), and screen-reader ARIA labels/live announcements in `src/ui/boardView.js` and `index.html`
+- [X] T014 [P] [US3] Build mobile-first responsive CSS Grid layout (`100dvh` budget, `min(94vw, 460px)` board width, 44px+ touch targets, desktop media query scaling, focus-visible rings) in `styles/main.css`
+- [X] T015 [US3] Add column hover/focus preview disc, keyboard controls (`ArrowLeft`, `ArrowRight`, `Enter`/`Space`, `1`–`7`), and screen-reader ARIA labels/live announcements in `src/ui/boardView.js` and `index.html`
 
 **Checkpoint**: Mobile portrait and desktop keyboard experiences are both smooth and accessible.
 
@@ -105,14 +105,14 @@
 
 ### Tests for User Story 4 (Mandatory per Constitution Principle II)
 
-- [ ] T016 [US4] Write failing unit tests for `canUndo(state, mode)` and `undoMove(state, count)` (1 move in `local_2p`, 2 moves in `vs_ai`, disabled when empty or when `GameBoard.status !== 'in_progress'`) in `tests/unit/game.test.mjs`
+- [X] T016 [US4] Write failing unit tests for `canUndo(state, mode)` and `undoMove(state, count)` (1 move in `local_2p`, 2 moves in `vs_ai`, disabled when empty or when `GameBoard.status !== 'in_progress'`) in `tests/unit/game.test.mjs`
 
 ### Implementation for User Story 4
 
-- [ ] T017 [US4] Implement `canUndo(state, mode)` and pure `undoMove(state, count)` per [engine-api.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/contracts/engine-api.md) in `src/engine/game.js`
-- [ ] T018 [P] [US4] Add session scoreboard (`SessionScore.player1`, `SessionScore.player2`, `SessionScore.draws` per [data-model.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/data-model.md)), Undo button, and Reset Scores button in `src/ui/controlsView.js`
-- [ ] T019 [P] [US4] Add CSS keyframe disc-drop animation and `@media (prefers-reduced-motion: reduce)` fallback in `styles/main.css` and trigger drop animation on newly placed `Move` in `src/ui/boardView.js`
-- [ ] T020 [US4] Wire `SessionScore` updates on win/draw, Undo action, and Reset Scores action in `src/main.js`
+- [X] T017 [US4] Implement `canUndo(state, mode)` and pure `undoMove(state, count)` per [engine-api.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/contracts/engine-api.md) in `src/engine/game.js`
+- [X] T018 [P] [US4] Add session scoreboard (`SessionScore.player1`, `SessionScore.player2`, `SessionScore.draws` per [data-model.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/data-model.md)), Undo button, and Reset Scores button in `src/ui/controlsView.js`
+- [X] T019 [P] [US4] Add CSS keyframe disc-drop animation and `@media (prefers-reduced-motion: reduce)` fallback in `styles/main.css` and trigger drop animation on newly placed `Move` in `src/ui/boardView.js`
+- [X] T020 [US4] Wire `SessionScore` updates on win/draw, Undo action, and Reset Scores action in `src/main.js`
 
 **Checkpoint**: All 4 user stories are complete and independently testable.
 
@@ -122,9 +122,9 @@
 
 **Purpose**: Final edge-case hardening, code quality review, and end-to-end verification.
 
-- [ ] T021 Verify rapid double-tap/click input locking during disc-drop animation and mid-game mode-switch reset behavior in `src/main.js`
-- [ ] T022 Run full unit test suite (`tests/index.html` via `python3 -m http.server 8080`) and verify 100% pass rate
-- [ ] T023 Execute all scenarios in [quickstart.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/quickstart.md) across mobile (`375×667`) and desktop (`1280×800`) viewports
+- [X] T021 Verify rapid double-tap/click input locking during disc-drop animation and mid-game mode-switch reset behavior in `src/main.js`
+- [X] T022 Run full unit test suite (`tests/index.html` via `python3 -m http.server 8080` or `node --test tests/unit/*.test.mjs`) and verify 100% pass rate
+- [X] T023 Execute all scenarios in [quickstart.md](file:///Users/talha/Developer/SpecKit/connect4/specs/001-connect4-web-app/quickstart.md) across mobile (`375×667`) and desktop (`1280×800`) viewports
 
 ---
 
